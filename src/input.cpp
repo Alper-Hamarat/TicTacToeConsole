@@ -1,0 +1,55 @@
+#include <iostream>
+
+using namespace std;
+
+char getUserInput()
+{
+    char input = ' ';
+    cin >> input;
+    return input;
+}
+
+void resolveUserInputToIndex(char userInput, int &x, int &y)
+{
+    switch (userInput)
+    {
+    case '7':
+        x=0;
+        y=2;
+        break;
+    case '8':
+        x=1;
+        y=2;
+        break;
+    case '9':
+        x=2;
+        y=2;
+        break;
+    case '4':
+        x=0;
+        y=1;
+        break;
+    case '5':
+        x=1;
+        y=1;
+        break;
+    case '6':
+        x=2;
+        y=1;
+        break;
+    case '1':
+        x=0;
+        y=0;
+        break;
+    case '2':
+        x=1;
+        y=0;
+        break;
+    case '3':
+        x=2;
+        y=0;
+        break;
+    default:
+        break;
+    }
+}
