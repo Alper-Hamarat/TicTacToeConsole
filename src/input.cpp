@@ -9,7 +9,7 @@ char getUserInput()
     return input;
 }
 
-void resolveUserInputToIndex(char userInput, int &x, int &y)
+void resolveUserInputToIndex(char userInput, int &y, int &x)
 {
     switch (userInput)
     {
