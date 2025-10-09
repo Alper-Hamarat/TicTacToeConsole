@@ -9,15 +9,20 @@ class Field
         static const int xLength = 3;
         //Up to bottom Length
         static const int yLength = 3;
-
+        //Set symbol amount if equal to gamefield means draw
+        int setSymbols;
+        //The gamefeld itself
         char gameField [yLength][xLength] ;
 
     public:
         int getXLength();
         int getYLength();
         void showField();
-        void setSymbol(char symbol, int yPos, int xPos);
+        bool setSymbol(char symbol, int yPos, int xPos);
         void resetField();
-        const char (&Field::getGameField() const)[3][3];
+        bool checkDiagonal(char toCheck);
+        bool checkVertical(char toCheck, int row);
+        bool checkHorizontal(char toCheck, int column);
+        bool checkFull();
 };
 #endif /* FIELD_H */

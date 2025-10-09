@@ -1,4 +1,5 @@
 {
+  "editor.formatOnSave": true,
   "files.associations": {
     "*.ejs": "html",
     "iostream": "cpp",

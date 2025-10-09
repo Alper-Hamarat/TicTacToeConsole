@@ -23,6 +23,7 @@ void Field::showField()
  */
 void Field::resetField()
 {
+    setSymbols = 0;
     for (int y = Field::getYLength()- 1; y >= 0; y--)
     {
         for (int x = 0; x < Field::getXLength(); x++)
@@ -32,10 +33,17 @@ void Field::resetField()
     }
 }
 
-void Field::setSymbol(char symbol, int yPos, int xPos)
+bool Field::setSymbol(char symbol, int yPos, int xPos)
 {
+    //Check if a symbol already exists here
+    if(gameField[yPos][xPos] != ' ')
+    {   
+        return false;
+    }
     //Set a symbol to the position on the gamefield
     gameField[yPos][xPos] = symbol;
+    setSymbols++;
+    return true;
 }
 
 int Field::getXLength()
@@ -47,7 +55,50 @@ int Field::getYLength()
     return yLength;
 }
 
-const char (&Field::getGameField() const)[3][3]
+bool Field::checkDiagonal(char toCheck)
 {
-    return gameField;
+    if (gameField[0][0] == toCheck &&
+        gameField[1][1] == toCheck &&
+        gameField[2][2] == toCheck)
+        {
+            return true;
+        }
+    else if ( gameField[2][0] == toCheck &&
+        gameField[1][1] == toCheck &&
+        gameField[0][2] == toCheck )
+        {
+            return true;
+        }
+    else
+    {
+        return false;
+    }
+}
+
+bool Field::checkHorizontal(char toCheck, int row)
+{
+    if(gameField[row][0] == toCheck && gameField[row][1] == toCheck && gameField[row][2] == toCheck)
+    {
+        return true;
+    }
+    return false;
+}
+
+bool Field::checkVertical(char toCheck, int column)
+{
+    if(gameField[0][column] == toCheck && gameField[1][column] == toCheck && gameField[2][column] == toCheck)
+    {
+        return true;
+    }
+    return false;
+}
+
+bool Field::checkFull()
+{
+    if(Field::getXLength() * Field::getYLength() <= setSymbols - 1)
+    {
+        cout << "Draw!!" << endl;
+        return true;
+    }
+    return false;
 }
