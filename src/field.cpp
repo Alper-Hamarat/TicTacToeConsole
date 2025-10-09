@@ -4,21 +4,14 @@
 
 using namespace std;
 
-static int xLength = 3;
-static int yLength = 3;
-
-char gameField[3][3] = { {' ', ' ', ' '},
-                         {' ', ' ', ' '},
-                         {' ', ' ', ' '} };
-
 /**
  * Show the gamefield the array is printed from left to right from top to bottom 
  */
-void showField()
+void Field::showField()
 {
-    for (int y = yLength - 1; y >= 0; y--)
+    for (int y = Field::getYLength() - 1; y >= 0; y--)
     {
-        for (int x = 0; x < xLength; x++)
+        for (int x = 0; x < Field::getXLength(); x++)
         {
             cout << gameField[y][x];
         }
@@ -28,19 +21,28 @@ void showField()
 /**
  * Resets the gamefield to whitespaces
  */
-void resetField()
+void Field::resetField()
 {
-    for (int y = yLength - 1; y >= 0; y--)
+    for (int y = Field::getYLength()- 1; y >= 0; y--)
     {
-        for (int x = 0; x < xLength; x++)
+        for (int x = 0; x < Field::getXLength(); x++)
         {
             gameField[y][x] = ' ';
         }
     }
 }
 
-void setSymbol(char symbol, int yPos, int xPos)
+void Field::setSymbol(char symbol, int yPos, int xPos)
 {
     //Set a symbol to the position on the gamefield
     gameField[yPos][xPos] = symbol;
+}
+
+int Field::getXLength()
+{
+    return xLength;
+}
+int Field::getYLength()
+{
+    return yLength;
 }

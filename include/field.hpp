@@ -1,12 +1,22 @@
 #ifndef FIELD_H
 #define FIELD_H
 
-extern char gameField [3][3] ;
 
-void showField();
+class Field
+{
+    private:
+        //Left to right length
+        static const int xLength = 3;
+        //Up to bottom Length
+        static const int yLength = 3;
 
-void setSymbol(char symbol, int yPos, int xPos);
+        char gameField [yLength][xLength] ;
 
-void resetField();
-
+    public:
+        int getXLength();
+        int getYLength();
+        void showField();
+        void setSymbol(char symbol, int yPos, int xPos);
+        void resetField();
+};
 #endif /* FIELD_H */
