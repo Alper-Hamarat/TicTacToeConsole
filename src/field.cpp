@@ -46,3 +46,8 @@ int Field::getYLength()
 {
     return yLength;
 }
+
+const char (&Field::getGameField() const)[3][3]
+{
+    return gameField;
+}

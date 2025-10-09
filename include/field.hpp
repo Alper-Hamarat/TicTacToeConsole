@@ -18,5 +18,6 @@ class Field
         void showField();
         void setSymbol(char symbol, int yPos, int xPos);
         void resetField();
+        const char (&Field::getGameField() const)[3][3];
 };
 #endif /* FIELD_H */
