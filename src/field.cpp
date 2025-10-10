@@ -9,15 +9,16 @@ using namespace std;
  */
 void Field::showField()
 {
+    cout << "-------------" << endl;
     for (int y = Field::getYLength() - 1; y >= 0; y--)
     {
-        cout << endl;
         for (int x = 0; x < Field::getXLength(); x++)
         {
-            cout << gameField[y][x] << " ";
+            cout << "| " << gameField[y][x] << " ";
         }
+        cout << "|" << endl;
+        cout << "-------------" << endl;
     }
-    cout << endl;
 }
 /**
  * Resets the gamefield to whitespaces

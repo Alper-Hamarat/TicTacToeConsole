@@ -79,12 +79,13 @@ void playGame()
             resolveUserInputToIndex(userInput, y ,x);
         }while(!field.setSymbol(curPlayerSymbol, y, x));
         //Prüfen ob Gewinnbedingung vorliegt
+        //Falls Ja Spiel beenden und ergebnis zeigen -> Zurück ins menu
         if(checkIfWins(field))
         {
             whoWon();
             break;
         }
-        //Falls Ja Spiel beenden und ergebnis zeigen -> Zurück ins menu
+
         //falls Nein weiter nächster Spieler
         zug = !zug;
         
