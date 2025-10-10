@@ -11,12 +11,13 @@ void Field::showField()
 {
     for (int y = Field::getYLength() - 1; y >= 0; y--)
     {
+        cout << endl;
         for (int x = 0; x < Field::getXLength(); x++)
         {
-            cout << gameField[y][x];
+            cout << gameField[y][x] << " ";
         }
-        cout << endl;
     }
+    cout << endl;
 }
 /**
  * Resets the gamefield to whitespaces
@@ -38,6 +39,7 @@ bool Field::setSymbol(char symbol, int yPos, int xPos)
     //Check if a symbol already exists here
     if(gameField[yPos][xPos] != ' ')
     {   
+        cout << "Symbol is already set here" << endl;
         return false;
     }
     //Set a symbol to the position on the gamefield
@@ -46,14 +48,6 @@ bool Field::setSymbol(char symbol, int yPos, int xPos)
     return true;
 }
 
-int Field::getXLength()
-{
-    return xLength;
-}
-int Field::getYLength()
-{
-    return yLength;
-}
 
 bool Field::checkDiagonal(char toCheck)
 {
@@ -95,7 +89,7 @@ bool Field::checkVertical(char toCheck, int column)
 
 bool Field::checkFull()
 {
-    if(Field::getXLength() * Field::getYLength() <= setSymbols - 1)
+    if((Field::getXLength() * Field::getYLength()) <= setSymbols )
     {
         cout << "Draw!!" << endl;
         return true;

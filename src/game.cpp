@@ -6,7 +6,7 @@
 
 using namespace std;
 
-static char player1Symbol = '#';
+static char player1Symbol = 'O';
 static char player2Symbol = 'X';
 
 //false ist für Spieler 1 true ist für Spieler 2
@@ -19,12 +19,12 @@ void whoPlays()
     if(!zug)
     {
         curPlayerSymbol = player1Symbol;
-        cout << "Spieler 1 ist dran" << endl;
+        cout << "Spieler 1 " << player1Symbol << " ist dran" << endl;
     }
     else
     {
         curPlayerSymbol = player2Symbol;
-        cout << "Spieler 2 ist dran" << endl;
+        cout << "Spieler 2 " << player2Symbol << " ist dran" << endl;
     }
 }
 
@@ -63,19 +63,21 @@ void playGame()
 
     Field field;
     field.resetField();
-    do
+    while (!field.checkFull())
     {
         //Spielfeld Zeigen
         field.showField();
         //Zug zeigen (Wer ist dran?)
         whoPlays();
-        //Auf Eingabe warten
-        char userInput = getUserInput();
         int x = 0;
         int y = 0;
         //Eingabe verarbeiten und symbol einzeichnen
-        resolveUserInputToIndex(userInput, y ,x);
-        field.setSymbol(curPlayerSymbol, y, x);
+        do
+        {
+            //Auf Eingabe warten
+            char userInput = getUserInput();
+            resolveUserInputToIndex(userInput, y ,x);
+        }while(!field.setSymbol(curPlayerSymbol, y, x));
         //Prüfen ob Gewinnbedingung vorliegt
         if(checkIfWins(field))
         {
@@ -85,6 +87,7 @@ void playGame()
         //Falls Ja Spiel beenden und ergebnis zeigen -> Zurück ins menu
         //falls Nein weiter nächster Spieler
         zug = !zug;
-    } while (!field.checkFull());
+        
+    }
     field.showField();
 }

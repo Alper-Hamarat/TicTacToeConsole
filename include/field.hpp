@@ -15,8 +15,8 @@ class Field
         char gameField [yLength][xLength] ;
 
     public:
-        int getXLength();
-        int getYLength();
+        static int getXLength() { return xLength; }
+        static int getYLength() { return yLength; }
         void showField();
         bool setSymbol(char symbol, int yPos, int xPos);
         void resetField();
