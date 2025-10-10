@@ -14,7 +14,15 @@ void Field::showField()
     {
         for (int x = 0; x < Field::getXLength(); x++)
         {
-            cout << "| " << gameField[y][x] << " ";
+            cout << "| ";
+            if(gameField[y][x] == ' ')
+            {
+                cout << (x + 1)  + (3 * y) << " ";
+            }
+            else
+            {
+                cout << gameField[y][x] << " ";
+            }
         }
         cout << "|" << endl;
         cout << "-------------" << endl;

@@ -63,10 +63,12 @@ void playGame()
 
     Field field;
     field.resetField();
-    while (!field.checkFull())
-    {
-        //Spielfeld Zeigen
+    cout << "The Numbers in the tic tac toe field are the numbers you need to press on your keyboard!" << endl;
+    //Spielfeld Zeigen
         field.showField();
+    do
+    {
+
         //Zug zeigen (Wer ist dran?)
         whoPlays();
         int x = 0;
@@ -83,12 +85,13 @@ void playGame()
         if(checkIfWins(field))
         {
             whoWon();
+            field.showField();
             break;
         }
 
         //falls Nein weiter nächster Spieler
         zug = !zug;
-        
-    }
-    field.showField();
+        //Spielfeld Zeigen
+        field.showField();
+    }while (!field.checkFull());
 }
